@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Monitoring Account Activity with CloudTrail and Athena
 
 ## 1. Project Information
@@ -51,7 +50,3 @@ The objective is to build an AWS account activity monitoring system using CloudT
 ## 9. AI Usage
 
 ChatGPT was used for technical guidance, architecture suggestions and documentation assistance. All implementation results must be verified in AWS Learner Lab.
-=======
-# aws-cloudtrail-athena-monitoring
-AWS Security and Compliance Project
->>>>>>> 3ec474d4362b522122a40b3d3ee6b021fb84092d
