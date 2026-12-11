@@ -1,0 +1,10 @@
+.env
+.env.*
+.aws/
+credentials
+*.pem
+*.ppk
+*.key
+*.tfstate
+*.tfstate.*
+.terraform/
