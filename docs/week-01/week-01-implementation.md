@@ -25,7 +25,7 @@
 
 ## 2. Kiến trúc mục tiêu v1
 
-[Sơ đồ kiến trúc PNG](../architecture/architecture-v1.png)
+[Sơ đồ kiến trúc PNG](../../architecture/architecture-v1.png)
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,7 @@ Kiến trúc dùng S3 và Athena để phân tích log theo giới hạn của L
 
 Trang IAM → Roles → `LabRole` hiển thị ARN `arn:aws:iam::325403416451:role/LabRole`, instance profile `LabInstanceProfile`, thời lượng phiên tối đa của vai trò là 1 giờ, 7 policy đính kèm và permissions boundary chưa được đặt. Giá trị 1 giờ là thuộc tính của vai trò hiển thị trong IAM. Ảnh lỗi Access Analyzer cho thấy yêu cầu được gửi từ phiên đăng nhập Learner Lab.
 
-IAM hiển thị lỗi `Access denied to access-analyzer:ListPolicyGenerations` ở chức năng tạo policy từ CloudTrail. Chức năng này nằm ngoài phạm vi triển khai Tuần 1. [Trang IAM LabRole](../evidence/week-01/06-labrole.png) · [AWS Console](../evidence/week-01/01-aws-console.png)
+IAM hiển thị lỗi `Access denied to access-analyzer:ListPolicyGenerations` ở chức năng tạo policy từ CloudTrail. Chức năng này nằm ngoài phạm vi triển khai Tuần 1. [Trang IAM LabRole](../../evidence/week-01/06-labrole.png) · [AWS Console](../../evidence/week-01/01-aws-console.png)
 
 ### Bước 2 – Tạo bucket lưu log CloudTrail
 
@@ -75,11 +75,11 @@ Trong S3 → Buckets → Create bucket, màn hình tạo bucket log hiển thị
 | Mã hóa mặc định | SSE-S3 |
 | Storage class và Object Lock | Standard, Object Lock Disabled |
 
-Danh sách S3 xác nhận bucket được tạo lúc 13:15:04 ngày 11/12/2026 (UTC+07:00). Hai ảnh Tags và Encryption là cùng một ảnh chụp biểu mẫu. Sau khi tạo, đối chiếu lại trong Permissions, Properties và trang quản lý tag của bucket. S3 Bucket Key áp dụng với SSE-KMS nên ví dụ cấu hình SSE-S3 chỉ cần `AES256`. [Màn hình tạo bucket](../evidence/week-01/02-create-logs-bucket.png) · [Tags và SSE-S3 trên biểu mẫu](../evidence/week-01/03-logs-bucket-tags.png) · [AWS S3 Bucket Key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html)
+Danh sách S3 xác nhận bucket được tạo lúc 13:15:04 ngày 11/12/2026 (UTC+07:00). Hai ảnh Tags và Encryption là cùng một ảnh chụp biểu mẫu. Sau khi tạo, đối chiếu lại trong Permissions, Properties và trang quản lý tag của bucket. S3 Bucket Key áp dụng với SSE-KMS nên ví dụ cấu hình SSE-S3 chỉ cần `AES256`. [Màn hình tạo bucket](../../evidence/week-01/02-create-logs-bucket.png) · [Tags và SSE-S3 trên biểu mẫu](../../evidence/week-01/03-logs-bucket-tags.png) · [AWS S3 Bucket Key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html)
 
 ### Bước 3 – Tạo bucket lưu kết quả Athena
 
-Danh sách S3 xác nhận bucket `ct-results-24110264-24110318` được tạo lúc 13:17:45 ngày 11/12/2026 (UTC+07:00) tại `us-east-1`. Cấu hình dự kiến là ACLs disabled, Block all public access, SSE-S3, hai tag của nhóm và Versioning tắt. Ảnh danh sách chỉ xác nhận tên, vùng và thời điểm tạo. [Danh sách hai bucket](../evidence/week-01/05-s3-buckets.png)
+Danh sách S3 xác nhận bucket `ct-results-24110264-24110318` được tạo lúc 13:17:45 ngày 11/12/2026 (UTC+07:00) tại `us-east-1`. Cấu hình dự kiến là ACLs disabled, Block all public access, SSE-S3, hai tag của nhóm và Versioning tắt. Ảnh danh sách chỉ xác nhận tên, vùng và thời điểm tạo. [Danh sách hai bucket](../../evidence/week-01/05-s3-buckets.png)
 
 Ví dụ CLI để đọc trạng thái thực tế của hai bucket trong phiên Learner Lab có quyền phù hợp.
 
@@ -101,11 +101,11 @@ Trong CloudTrail → Event history, lọc `Event name = CreateBucket`. Hai kết
 | 11/12/2026 13:15:03 | `ct-logs-24110264-24110318` |
 | 11/12/2026 13:17:44 | `ct-results-24110264-24110318` |
 
-Event History hiển thị management events trong 90 ngày theo vùng. Hai sự kiện trên xác nhận thao tác tạo bucket đã được ghi nhận. Chưa có minh chứng trail đưa file log vào S3 trong Tuần 1. [Ảnh Event History](../evidence/week-01/07-cloudtrail-event-history.png) · [Tài liệu CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
+Event History hiển thị management events trong 90 ngày theo vùng. Hai sự kiện trên xác nhận thao tác tạo bucket đã được ghi nhận. Chưa có minh chứng trail đưa file log vào S3 trong Tuần 1. [Ảnh Event History](../../evidence/week-01/07-cloudtrail-event-history.png) · [Tài liệu CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
 
 ### Bước 5 – Kiểm tra Glue Data Catalog
 
-AWS Glue → Catalog explorer hiển thị hai database `cloudtrail_db` và `default` trong `AWSDataCatalog`. Ảnh Athena cho thấy `cloudtrail_db` đang có 0 bảng tại thời điểm kiểm thử. [Ảnh Glue Catalog explorer](../evidence/week-01/11-glue-database.png)
+AWS Glue → Catalog explorer hiển thị hai database `cloudtrail_db` và `default` trong `AWSDataCatalog`. Ảnh Athena cho thấy `cloudtrail_db` đang có 0 bảng tại thời điểm kiểm thử. [Ảnh Glue Catalog explorer](../../evidence/week-01/11-glue-database.png)
 
 ### Bước 6 – Chạy truy vấn thử trên Athena
 
@@ -118,7 +118,7 @@ SELECT
     current_timestamp AS test_time;
 ```
 
-Truy vấn báo `Completed`, trả về một dòng cùng thời điểm `2026-12-11 06:28:23.588 UTC`. Thời gian trong hàng đợi là 59 ms và thời gian chạy là 161 ms. Truy vấn thử dùng giá trị cố định và thời gian hệ thống. Việc truy vấn bảng log thuộc Tuần 2. Xác nhận đường dẫn kết quả thực tế từ lần chạy truy vấn hoặc Query settings trước khi ghi vào báo cáo. [Ảnh kết quả Athena](../evidence/week-01/10-athena-test.png) · [Cách kiểm tra vị trí kết quả Athena](https://docs.aws.amazon.com/athena/latest/ug/querying-finding-output-files.html)
+Truy vấn báo `Completed`, trả về một dòng cùng thời điểm `2026-12-11 06:28:23.588 UTC`. Thời gian trong hàng đợi là 59 ms và thời gian chạy là 161 ms. Truy vấn thử dùng giá trị cố định và thời gian hệ thống. Việc truy vấn bảng log thuộc Tuần 2. Xác nhận đường dẫn kết quả thực tế từ lần chạy truy vấn hoặc Query settings trước khi ghi vào báo cáo. [Ảnh kết quả Athena](../../evidence/week-01/10-athena-test.png) · [Cách kiểm tra vị trí kết quả Athena](https://docs.aws.amazon.com/athena/latest/ug/querying-finding-output-files.html)
 
 ## 5. Đối chiếu minh chứng sau triển khai
 
@@ -143,7 +143,7 @@ Sau khi lưu đủ minh chứng và số liệu chi phí, dừng và xóa trail 
 
 ## 8. Worklog và khai báo AI
 
-[Worklog Tuần 1](../worklogs/week-01.md) ghi người thực hiện, kết quả và minh chứng. Hai thành viên cần đối chiếu thời lượng từng việc với tổng giờ đã ghi.
+[Worklog Tuần 1](../../worklogs/week-01.md) ghi người thực hiện, số giờ thực tế, kết quả và minh chứng.
 
 | Phần được hỗ trợ | Công cụ | Nội dung hỗ trợ | Cách đối chiếu |
 | --- | --- | --- | --- |
