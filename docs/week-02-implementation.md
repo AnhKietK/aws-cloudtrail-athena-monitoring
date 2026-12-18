@@ -1,4 +1,4 @@
-# Tuần 2 · Triển khai CloudTrail và lưu nhật ký trên Amazon S3
+# Tuần 2 · Theo dõi hoạt động tài khoản bằng CloudTrail, S3 và Athena
 
 - Hoàng Anh Kiệt - 24110264
 - Nguyễn Đặng Khánh Sơn - 24110318
@@ -7,15 +7,15 @@
 
 **Nhóm** · Security & Compliance
 
-**Phiên thử nghiệm** · 17/12/2026, AWS Academy Learner Lab, tài khoản `325403416451`, vùng `us-east-1` (N. Virginia).
+**Môi trường** · AWS Academy Learner Lab, tài khoản `325403416451`, vùng `us-east-1` (N. Virginia).
 
-**Phân công** · Hoàng Anh Kiệt phụ trách CloudTrail, S3 và tạo sự kiện mẫu. Nguyễn Đặng Khánh Sơn phụ trách Glue và Athena.
+**Phân công** · Hoàng Anh Kiệt phụ trách CloudTrail, S3 và phần thực hành trên Learner Lab. Kiệt chụp và lưu 35 ảnh minh chứng. Nguyễn Đặng Khánh Sơn phụ trách rà soát SQL, phân tích kết quả và tổng hợp báo cáo.
 
 ## 1. Kết quả triển khai
 
-CloudTrail đã ghi nhật ký vào S3. Nhóm tìm thấy sự kiện tạo Security Group `ct-week02-test` trong cả Event history và tệp JSON tải từ S3. Tệp digest cũng đã xuất hiện. Phần đối chiếu bằng truy vấn Athena đang chờ kết quả.
+Ngày 17/12/2026, nhóm tạo Security Group `ct-week02-test`, thêm quy tắc cho cổng TCP 8080, thu hồi quy tắc rồi xóa nhóm. CloudTrail ghi lại đủ bốn thao tác và lưu log vào bucket S3 đã tạo từ [tuần 1](week-01-implementation.md).
 
-Trong [tuần 1](week-01-implementation.md), nhóm đã tạo hai bucket và thử chạy SQL trên Athena. Tuần 2 kiểm tra xem một thao tác trên EC2 có được lưu thành bản ghi để điều tra hay không.
+Ngày 18/12/2026, cả 10 truy vấn Athena đều chạy thành công. Nhóm tìm lại được bốn sự kiện theo đúng thứ tự và thời gian trong Event history. Khi lọc theo mã sự kiện tạo nhóm, Athena trả về đúng một dòng và chỉ ra [tệp S3 chứa bản ghi đó](../evidence/week-02/athena-glue/05-event-match.png).
 
 ## 2. Kiểm tra hai bucket có sẵn
 
@@ -24,7 +24,7 @@ Từ [AWS Console](../evidence/week-02/01-aws-console.png), nhóm mở [S3 → B
 | Bucket | Mục đích | Cấu hình đã đối chiếu |
 | --- | --- | --- |
 | `ct-logs-24110264-24110318` | Nhận tệp log và digest từ CloudTrail | [Versioning bật, mã hóa SSE-S3](../evidence/week-02/03-logs-properties.png), [Block all public access bật](../evidence/week-02/04-logs-permissions.png), [hai tag của nhóm](../evidence/week-02/05-logs-tags.png). |
-| `ct-results-24110264-24110318` | Dành cho kết quả truy vấn Athena | [Thuộc tính bucket](../evidence/week-02/06-results-properties.png), [hai tag và mã hóa SSE-S3](../evidence/week-02/07-results-tags.png). Cần kiểm tra vị trí lưu kết quả trong lần chạy Athena. |
+| `ct-results-24110264-24110318` | Dành cho kết quả truy vấn Athena | [Thuộc tính bucket](../evidence/week-02/06-results-properties.png), [hai tag và mã hóa SSE-S3](../evidence/week-02/07-results-tags.png). Athena dùng thư mục [results/](../evidence/week-02/athena-glue/01-athena-settings.png). |
 
 Cả hai bucket và trail đều mang tag `Project=CloudTrailAthena` và `Owner=24110264-24110318`.
 
@@ -82,32 +82,42 @@ Nhóm đối chiếu [chi tiết CreateSecurityGroup](../evidence/week-02/18-clo
 | `responseElements.groupId` | `sg-0fd6d2a5f3f49ad9e` |
 | `userIdentity.type`, `managementEvent`, `readOnly` | `AssumedRole`, `true`, `false` |
 
-Bản ghi này khớp với ảnh Event history về mã sự kiện, thời điểm, vùng và tài nguyên. Ba thao tác tiếp theo xảy ra sau khi tệp mẫu đã được ghi lên S3. Để tìm cả bốn, cần đọc thêm các tệp cùng ngày.
+Bản ghi này khớp với ảnh Event history về mã sự kiện, thời điểm, vùng và tài nguyên. Ba thao tác tiếp theo xảy ra sau khi tệp mẫu đã được ghi lên S3. Truy vấn trên Athena ở mục 7 đọc cả thư mục log để tìm đủ bốn thao tác.
 
-## 7. Bàn giao dữ liệu cho Glue và Athena
+## 7. Đối chiếu bằng Athena ngày 18/12/2026
 
-**Người tiếp nhận theo phân công** · Nguyễn Đặng Khánh Sơn - 24110318
+Nhóm sử dụng phiên Lab của Kiệt để đọc log ngày 17/12. Trail đã dừng ghi sau buổi thực hành, các tệp trên S3 vẫn còn để truy vấn.
 
-| Thành phần | Giá trị |
+| Bước | Kết quả |
 | --- | --- |
-| Database trong Glue | `cloudtrail_db` |
-| Thư mục gốc chứa log | `s3://ct-logs-24110264-24110318/AWSLogs/325403416451/CloudTrail/` |
-| Thư mục chứa dữ liệu thử nghiệm | `s3://ct-logs-24110264-24110318/AWSLogs/325403416451/CloudTrail/us-east-1/2026/12/17/` |
-| Bucket dự kiến cho kết quả Athena | `s3://ct-results-24110264-24110318/` |
+| [Kiểm tra Athena](../evidence/week-02/athena-glue/01-athena-settings.png) | Workgroup `primary`, Athena engine 3. Kết quả lưu tại `s3://ct-results-24110264-24110318/results/`. |
+| [Tạo bảng](../evidence/week-02/athena-glue/02-create-table.png) | Athena báo `Completed` cho lệnh tạo bảng `cloudtrail_db.cloudtrail_logs`. |
+| [Kiểm tra Glue](../evidence/week-02/athena-glue/03-glue-table.png) | Bảng có 20 cột. Thư mục dữ liệu là `s3://ct-logs-24110264-24110318/AWSLogs/325403416451/CloudTrail/us-east-1/`. |
+| [Đọc thử](../evidence/week-02/athena-glue/04-read-log.png) | Athena trả về 10 dòng theo giới hạn `LIMIT 10`. |
 
-Truy vấn dưới đây **chưa chạy trên Athena**. Ví dụ dùng tên bảng `cloudtrail_logs` và kiểu cột theo [mẫu bảng CloudTrail của AWS](https://docs.aws.amazon.com/athena/latest/ug/create-cloudtrail-table.html). Dùng tên bảng thực tế trong Glue. Nếu bảng có phân vùng, hãy bảo đảm ngày 17/12/2026 và vùng `us-east-1` đã có trong phạm vi truy vấn.
+Để kiểm tra Athena có đọc đúng tệp ở mục 6 hay không, nhóm lọc theo mã sự kiện và lấy thêm cột `"$path"`.
 
 ```sql
-SELECT eventtime, eventname, awsregion, eventid,
-       json_extract_scalar(responseelements, '$.groupId') AS group_id
+SELECT eventid, requestid, eventname, eventtime, awsregion,
+       json_extract_scalar(responseelements, '$.groupId') AS group_id,
+       "$path" AS s3_object
 FROM cloudtrail_db.cloudtrail_logs
-WHERE eventid = '2c163e20-b659-40a5-a942-09e73986302e'
+WHERE eventsource = 'ec2.amazonaws.com'
+  AND eventname = 'CreateSecurityGroup'
   AND awsregion = 'us-east-1'
-  AND eventname = 'CreateSecurityGroup';
+  AND eventid = '2c163e20-b659-40a5-a942-09e73986302e';
 ```
 
-Để hoàn tất đối chiếu, Sơn cần lưu SQL, chụp kết quả có mã sự kiện, giờ UTC, vùng và mã Security Group khớp mục 6, rồi kiểm tra vị trí lưu kết quả. Nếu truy vấn trả về 0 dòng, kiểm tra đường dẫn bảng và phân vùng trước khi kết luận. Trạng thái `Completed` chỉ xác nhận truy vấn đã chạy xong.
+[Kết quả đối chiếu](../evidence/week-02/athena-glue/05-event-match.png) có một dòng. Mã sự kiện, mã yêu cầu (`26f13a11-68e5-42bb-b850-ba2b30238ab5`), tên sự kiện, thời điểm, vùng và mã nhóm đều khớp với JSON ở mục 6. Cột `s3_object` trỏ đến đúng tệp nguồn. Athena quét 84.22 KB trong lần chạy `1373bef7-a020-4f8a-9109-3b854c74bc2d`.
+
+### Kết quả 10 truy vấn
+
+| Truy vấn | Quan sát trên Athena |
+| --- | --- |
+| [Q01](../evidence/week-02/athena-glue/q01.png), [Q02](../evidence/week-02/athena-glue/q02.png), [Q03](../evidence/week-02/athena-glue/q03.png) | Mỗi câu trả về 0 dòng. Trong phạm vi log đã đọc, nhóm chưa thấy sự kiện ConsoleLogin. |
+| [Q04](../evidence/week-02/athena-glue/q04.png), [Q05](../evidence/week-02/athena-glue/q05.png), [Q06](../evidence/week-02/athena-glue/q06.png) | Có một sự kiện xóa Security Group, không thấy DeleteBucket. Q06 tổng hợp một sự kiện xóa duy nhất cho một danh tính. |
+| [Q07](../evidence/week-02/athena-glue/q07.png), [Q08](../evidence/week-02/athena-glue/q08.png), [Q09](../evidence/week-02/athena-glue/q09.png), [Q10](../evidence/week-02/athena-glue/q10.png) | Mỗi câu trả về một dòng. Bốn dòng có cùng mã nhóm và khớp với bốn mốc thời gian ở mục 6. Q04 và Q10 cùng ghi nhận một lần xóa. |
 
 ## 8. Phạm vi và hỗ trợ AI
 
-Nhóm dùng AWS Console để triển khai và chụp minh chứng. ChatGPT/Codex hỗ trợ soạn tài liệu, đối chiếu bản ghi JSON với ảnh, chuyển đổi múi giờ và kiểm tra đường dẫn. Các trạng thái trong tài liệu phản ánh phiên lab ngày 17/12/2026.
+Nhóm dùng AWS Console để triển khai và chụp minh chứng. ChatGPT/Codex hỗ trợ soạn tài liệu, đối chiếu bản ghi JSON với ảnh và kiểm tra đường dẫn. Các trạng thái trong tài liệu phản ánh phiên lab ngày 17/12/2026.
