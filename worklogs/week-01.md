@@ -1,29 +1,40 @@
-# Nhật ký công việc Tuần 1
+# Nhật ký công việc tuần 1
 
-- **Đề tài** · Monitoring Account Activity with CloudTrail and Athena
-- **Môi trường** · AWS Academy Learner Lab, `us-east-1`
-- **Thời gian** · Từ ____/____/______ đến ____/____/______
+- Hoàng Anh Kiệt - 24110264
+- Nguyễn Đặng Khánh Sơn - 24110318
 
-## Công việc đã thực hiện
+**Đề tài** · Monitoring Account Activity with CloudTrail and Athena
 
-| Ngày | Người thực hiện | Công việc và kết quả | Giờ thực tế | Dịch vụ / tài nguyên | Minh chứng | Vấn đề và cách xử lý |
-| --- | --- | --- | --- | --- | --- | --- |
-| | | Mở AWS Management Console của Learner Lab và kiểm tra vùng N. Virginia. | | AWS Academy Learner Lab | [AWS Console](../evidence/week-01/01-aws-console.png) | |
-| 11/12/2026 | | Tạo bucket log `ct-logs-24110264-24110318`. Màn hình tạo bucket hiển thị Block all public access, Versioning bật, tag `Project` và `Owner` và mã hóa SSE-S3. Danh sách S3 xác nhận bucket đã được tạo. | | Amazon S3 | [Tạo bucket](../evidence/week-01/02-create-logs-bucket.png), [Tags](../evidence/week-01/03-logs-bucket-tags.png), [Mã hóa](../evidence/week-01/04-logs-bucket-encryption.png), [Danh sách bucket](../evidence/week-01/05-s3-buckets.png) | |
-| 11/12/2026 | | Tạo bucket `ct-results-24110264-24110318` để lưu kết quả Athena. Xác nhận cả hai bucket xuất hiện trong danh sách S3 tại `us-east-1`. | | Amazon S3 | [Danh sách bucket](../evidence/week-01/05-s3-buckets.png) | |
-| | | Mở trang chi tiết vai trò `LabRole` có sẵn và xem danh sách quyền. | | AWS IAM / `LabRole` | [Trang chi tiết LabRole](../evidence/week-01/06-labrole.png) | Chức năng tạo policy từ CloudTrail báo thiếu quyền `access-analyzer:ListPolicyGenerations`. Chức năng này nằm ngoài phạm vi Tuần 1. |
-| 11/12/2026 | | Lọc sự kiện `CreateBucket` trong CloudTrail Event History và thấy hai sự kiện tương ứng với hai bucket của nhóm. | | AWS CloudTrail | [Event History](../evidence/week-01/07-cloudtrail-event-history.png) | |
-| 11/12/2026 | | Chạy truy vấn `SELECT` kiểm thử trong Athena với `cloudtrail_db` được chọn. Truy vấn báo `Completed` và trả về một dòng. | | Amazon Athena | [Kết quả truy vấn](../evidence/week-01/08-athena-test.png) | |
-| | | Kiểm tra Glue Data Catalog và thấy database `cloudtrail_db` trong Catalog explorer. | | AWS Glue Data Catalog | [Database trong Glue](../evidence/week-01/09-glue-database.png) | |
-| | | Vẽ sơ đồ kiến trúc mục tiêu v1 gồm CloudTrail, S3, Athena và Glue Data Catalog. | | CloudTrail, S3, Athena, Glue | [Sơ đồ kiến trúc v1](../architecture/architecture-v1.png) | |
+**Nhóm** · Security & Compliance
 
-## Tổng giờ theo thành viên
+**Môi trường** · AWS Academy Learner Lab, `us-east-1`
 
-| Họ và tên | MSSV | Tổng số giờ thực tế |
-| --- | --- | --- |
-| Hoàng Anh Kiệt | 24110264 | |
-| Nguyễn Đặng Khánh Sơn | 24110318 | |
+**Ngày có minh chứng** · 11/12/2026 (UTC+07:00)
 
-Điền ngày còn trống và số giờ thực tế của từng việc. Cộng tổng riêng cho từng thành viên. Yêu cầu của môn học là ít nhất 8 giờ mỗi người mỗi tuần.
+## Công việc và thời lượng theo thành viên
 
-[Tài liệu triển khai Tuần 1](../docs/week-01-implementation.md)
+| Người thực hiện | MSSV | Phần việc có minh chứng | Giờ thực tế do nhóm ghi nhận trong tuần | Trạng thái |
+| --- | --- | --- | ---: | --- |
+| Hoàng Anh Kiệt | 24110264 | Thao tác AWS, lưu minh chứng, cập nhật sơ đồ và nhật ký | 8 | Chờ xác nhận thời lượng từng việc |
+| Nguyễn Đặng Khánh Sơn | 24110318 | Đưa tài liệu triển khai và báo cáo tuần 1 lên Git | 8 | Chờ xác nhận thời lượng từng việc |
+
+Môn học yêu cầu tối thiểu 8 giờ/người/tuần. Các tổng trên lấy từ nhật ký nhóm. Mốc thời gian của sự kiện AWS và commit chỉ xác định thời điểm thao tác, chưa đủ để đối chiếu số giờ theo từng việc.
+
+## Chi tiết ngày 11/12/2026
+
+| Người thực hiện | Công việc và kết quả | Giờ thực tế | Minh chứng |
+| --- | --- | --- | --- |
+| Hoàng Anh Kiệt | Mở AWS Console, kiểm tra vùng N. Virginia và quyền của `LabRole`. | Chờ xác nhận | [Console](../evidence/week-01/01-aws-console.png) · [IAM](../evidence/week-01/06-labrole.png) |
+| Hoàng Anh Kiệt | Tạo `ct-logs-24110264-24110318`. Trên biểu mẫu đã chọn chặn truy cập công khai, Versioning, hai tag và SSE-S3. | Chờ xác nhận | [Biểu mẫu](../evidence/week-01/02-create-logs-bucket.png) · [Tag](../evidence/week-01/03-logs-bucket-tags.png) · [Mã hóa](../evidence/week-01/04-logs-bucket-encryption.png) |
+| Hoàng Anh Kiệt | Tạo `ct-results-24110264-24110318` để lưu kết quả Athena. Kiểm tra danh sách hai bucket tại `us-east-1`. | Chờ xác nhận | [Danh sách S3](../evidence/week-01/05-s3-buckets.png) |
+| Hoàng Anh Kiệt | Lọc `CreateBucket` trong CloudTrail Event history. Hai sự kiện lúc 13:15:03 và 13:17:44 khớp với hai bucket của nhóm. | Chờ xác nhận | [Event history](../evidence/week-01/07-cloudtrail-event-history.png) |
+| Hoàng Anh Kiệt | Kiểm tra `cloudtrail_db` trong Glue Data Catalog và chạy truy vấn thử trên Athena. Truy vấn trả về một dòng, trạng thái `Completed`. Database lúc này có 0 bảng. | Chờ xác nhận | [Glue](../evidence/week-01/11-glue-database.png) · [Athena](../evidence/week-01/10-athena-test.png) |
+| Hoàng Anh Kiệt | Cập nhật sơ đồ CloudTrail, S3, Glue và Athena. Sắp xếp ảnh và cập nhật worklog. | Chờ xác nhận | [Sơ đồ](../architecture/architecture-v1.png) · [Bản vẽ](../architecture/architecture-v1.drawio) · [Ảnh tuần 1](../evidence/week-01/) · `283d094`, `2277215`, `43e59f7` |
+| Nguyễn Đặng Khánh Sơn | Bổ sung tài liệu triển khai, gồm cấu hình AWS, kết quả kiểm thử và kế hoạch tuần 2. | Chờ xác nhận | [Tài liệu triển khai](../docs/week-01-implementation.md) · `b124707` |
+| Nguyễn Đặng Khánh Sơn | Đưa báo cáo tuần 1 lên Git và đổi tên tệp thành `Week1Report.docx`. | Chờ xác nhận | [Báo cáo tuần 1](../docs/Week1Report.docx) · `b124707`, `7dbd05a` |
+
+## Lưu ý khi đối chiếu
+
+- IAM báo thiếu quyền `access-analyzer:ListPolicyGenerations` ở mục tạo policy từ CloudTrail. Nhóm tiếp tục dùng quyền sẵn có của Learner Lab.
+- Truy vấn tuần 1 dùng các giá trị cố định và thời gian hệ thống. Việc đọc log thật từ S3 thuộc phần triển khai tuần 2.
+- Nhóm dùng AI để hỗ trợ soạn tài liệu, sắp xếp minh chứng và rà soát liên kết. Chi tiết có trong [mục 8 của tài liệu tuần 1](../docs/week-01-implementation.md).
