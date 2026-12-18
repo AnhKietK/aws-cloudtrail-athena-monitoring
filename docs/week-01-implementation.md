@@ -105,7 +105,7 @@ Event History hiển thị management events trong 90 ngày theo vùng. Hai sự
 
 ### Bước 5 – Kiểm tra Glue Data Catalog
 
-AWS Glue → Catalog explorer hiển thị hai database `cloudtrail_db` và `default` trong `AWSDataCatalog`. Ảnh Athena cho thấy `cloudtrail_db` đang có 0 bảng tại thời điểm kiểm thử. [Ảnh Glue Catalog explorer](../evidence/week-01/09-glue-database.png)
+AWS Glue → Catalog explorer hiển thị hai database `cloudtrail_db` và `default` trong `AWSDataCatalog`. Ảnh Athena cho thấy `cloudtrail_db` đang có 0 bảng tại thời điểm kiểm thử. [Ảnh Glue Catalog explorer](../evidence/week-01/11-glue-database.png)
 
 ### Bước 6 – Chạy truy vấn thử trên Athena
 
@@ -118,7 +118,7 @@ SELECT
     current_timestamp AS test_time;
 ```
 
-Truy vấn báo `Completed`, trả về một dòng cùng thời điểm `2026-12-11 06:28:23.588 UTC`. Thời gian trong hàng đợi là 59 ms và thời gian chạy là 161 ms. Truy vấn thử dùng giá trị cố định và thời gian hệ thống. Việc truy vấn bảng log thuộc Tuần 2. Xác nhận đường dẫn kết quả thực tế từ lần chạy truy vấn hoặc Query settings trước khi ghi vào báo cáo. [Ảnh kết quả Athena](../evidence/week-01/08-athena-test.png) · [Cách kiểm tra vị trí kết quả Athena](https://docs.aws.amazon.com/athena/latest/ug/querying-finding-output-files.html)
+Truy vấn báo `Completed`, trả về một dòng cùng thời điểm `2026-12-11 06:28:23.588 UTC`. Thời gian trong hàng đợi là 59 ms và thời gian chạy là 161 ms. Truy vấn thử dùng giá trị cố định và thời gian hệ thống. Việc truy vấn bảng log thuộc Tuần 2. Xác nhận đường dẫn kết quả thực tế từ lần chạy truy vấn hoặc Query settings trước khi ghi vào báo cáo. [Ảnh kết quả Athena](../evidence/week-01/10-athena-test.png) · [Cách kiểm tra vị trí kết quả Athena](https://docs.aws.amazon.com/athena/latest/ug/querying-finding-output-files.html)
 
 ## 5. Đối chiếu minh chứng sau triển khai
 
@@ -143,7 +143,7 @@ Sau khi lưu đủ minh chứng và số liệu chi phí, dừng và xóa trail 
 
 ## 8. Worklog và khai báo AI
 
-[Worklog Tuần 1](../worklogs/week-01.md) ghi công việc, minh chứng, người thực hiện và số giờ thực tế. Tên người thực hiện và giờ do hai thành viên xác nhận và điền riêng.
+[Worklog Tuần 1](../worklogs/week-01.md) ghi người thực hiện, kết quả và minh chứng. Hai thành viên cần đối chiếu thời lượng từng việc với tổng giờ đã ghi.
 
 | Phần được hỗ trợ | Công cụ | Nội dung hỗ trợ | Cách đối chiếu |
 | --- | --- | --- | --- |
