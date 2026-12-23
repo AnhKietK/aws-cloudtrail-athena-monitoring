@@ -1,0 +1,7 @@
+"errorcode","error_count","top_service_for_api","top_api","top_api_errors","total_errors"
+"AccessDenied","194","datasync.amazonaws.com","ListLocations","12","213"
+"ResourceNotFoundException","9","freetier.amazonaws.com","GetAccountPlanState","9","213"
+"Client.UnauthorizedOperation","6","ec2.amazonaws.com","DescribeSpotFleetRequests","4","213"
+"InsightNotEnabledException","2","cloudtrail.amazonaws.com","GetInsightSelectors","2","213"
+"InvalidAccessException","1","securityhub.amazonaws.com","DescribeHub","1","213"
+"NoSuchWebsiteConfiguration","1","s3.amazonaws.com","GetBucketWebsite","1","213"
