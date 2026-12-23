@@ -1,0 +1,8 @@
+"hour_utc","identity_type","actor","api_calls","api_errors"
+"2026-12-17T09","AssumedRole","arn:aws:sts::325403416451:assumed-role/voclabs/user5752328=24110264@student.hcmute.edu.vn","30","9"
+"2026-12-17T09","AWSService","cloudtrail.amazonaws.com","4","0"
+"2026-12-17T09","AssumedRole","arn:aws:sts::325403416451:assumed-role/vocareum/sys6330169","3","0"
+"2026-12-17T10","AssumedRole","arn:aws:sts::325403416451:assumed-role/voclabs/user5752328=24110264@student.hcmute.edu.vn","483","196"
+"2026-12-17T10","AWSService","cloudtrail.amazonaws.com","16","0"
+"2026-12-17T10","AssumedRole","arn:aws:sts::325403416451:assumed-role/vocareum/sys6330169","9","0"
+"2026-12-17T11","AssumedRole","arn:aws:sts::325403416451:assumed-role/voclabs/user5752328=24110264@student.hcmute.edu.vn","20","8"
