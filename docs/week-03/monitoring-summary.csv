@@ -1,0 +1,106 @@
+﻿Truy vấn,Chỉ số,Phạm vi,Giá trị
+Q11,Sự kiện,Trail,565
+Q11,Lượt gọi API,Trail,565
+Q12,Lượt gọi API,voclabs,533
+Q12,API có mã lỗi,voclabs,213
+Q12,Lượt gọi API,CloudTrail,20
+Q12,API có mã lỗi,CloudTrail,0
+Q12,Lượt gọi API,vocareum,12
+Q12,API có mã lỗi,vocareum,0
+Q12,Lượt gọi API theo giờ UTC,2026-12-17T09,37
+Q12,Lượt gọi API theo giờ UTC,2026-12-17T10,508
+Q12,Lượt gọi API theo giờ UTC,2026-12-17T11,20
+Q13,Nhóm danh tính / dịch vụ / API,Tất cả,192
+Q13,Nguồn sự kiện,Tất cả,77
+Q13,Lượt gọi theo nguồn,ec2.amazonaws.com,109
+Q13,Lượt gọi theo nguồn,s3.amazonaws.com,47
+Q13,Lượt gọi theo nguồn,sagemaker.amazonaws.com,38
+Q13,Lượt gọi theo nguồn,cloudtrail.amazonaws.com,36
+Q13,Lượt gọi theo nguồn,rds.amazonaws.com,20
+Q13,Lượt gọi theo nguồn,comprehend.amazonaws.com,20
+Q13,Lượt gọi theo nguồn,notifications.amazonaws.com,18
+Q13,Lượt gọi theo nguồn,glue.amazonaws.com,17
+Q13,Lượt gọi theo nguồn,logs.amazonaws.com,16
+Q13,Lượt gọi theo nguồn,datasync.amazonaws.com,14
+Q13,Lượt gọi theo nguồn,lambda.amazonaws.com,14
+Q13,Lượt gọi theo nguồn,resource-explorer-2.amazonaws.com,12
+Q13,Lượt gọi theo nguồn,athena.amazonaws.com,11
+Q13,Lượt gọi theo nguồn,freetier.amazonaws.com,10
+Q13,Lượt gọi theo nguồn,medialive.amazonaws.com,8
+Q13,Lượt gọi theo nguồn,account.amazonaws.com,7
+Q13,Lượt gọi theo nguồn,uxc.amazonaws.com,7
+Q13,Lượt gọi theo nguồn,config.amazonaws.com,7
+Q13,Lượt gọi theo nguồn,ecs.amazonaws.com,6
+Q13,Lượt gọi theo nguồn,organizations.amazonaws.com,6
+Q13,Lượt gọi theo nguồn,appstream.amazonaws.com,6
+Q13,Lượt gọi theo nguồn,bedrock-agentcore.amazonaws.com,6
+Q13,Lượt gọi theo nguồn,dms.amazonaws.com,6
+Q13,Lượt gọi theo nguồn,elasticmapreduce.amazonaws.com,6
+Q13,Lượt gọi theo nguồn,elasticloadbalancing.amazonaws.com,4
+Q13,Lượt gọi theo nguồn,pca-connector-ad.amazonaws.com,4
+Q13,Lượt gọi theo nguồn,codebuild.amazonaws.com,4
+Q13,Lượt gọi theo nguồn,elasticache.amazonaws.com,4
+Q13,Lượt gọi theo nguồn,osis.amazonaws.com,4
+Q13,Lượt gọi theo nguồn,redshift.amazonaws.com,4
+Q13,Lượt gọi theo nguồn,rtbfabric.amazonaws.com,4
+Q13,Lượt gọi theo nguồn,health.amazonaws.com,3
+Q13,Lượt gọi theo nguồn,ce.amazonaws.com,3
+Q13,Lượt gọi theo nguồn,airflow.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,amazonmq.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,apigateway.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,apprunner.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,aps.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,autoscaling.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,batch.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,bedrock.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,cloudhsm.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,codeconnections.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,codestar-connections.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,datazone.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,dax.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,deadline.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,docdb-elastic.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,ds.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,eks.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,emr-serverless.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,es.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,evs.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,firehose.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,grafana.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,groundstation.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,iot.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,kafka.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,kafkaconnect.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,kinesisanalytics.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,mediaconnect.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,memorydb.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,pcs.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,redshift-serverless.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,route53resolver.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,s3-outposts.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,scheduler.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,synthetics.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,timestream-influxdb.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,transfer.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,vpc-lattice.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,workspaces-web.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,workspaces.amazonaws.com,2
+Q13,Lượt gọi theo nguồn,cost-optimization-hub.amazonaws.com,1
+Q13,Lượt gọi theo nguồn,iam.amazonaws.com,1
+Q13,Lượt gọi theo nguồn,securityhub.amazonaws.com,1
+Q13,Lượt gọi theo nguồn,support.amazonaws.com,1
+Q14,Đăng nhập,Trail,0
+Q14b,Đăng nhập thành công,IP-02,2
+Q14b,Đăng nhập thành công,IP-01,1
+Q14b,Đăng nhập thành công,IP-03,1
+Q15b,Khoảng 10 phút có lỗi đăng nhập,Event History,0
+Q16b,Nhóm ngày / danh tính / IP,KNOWN_IP,1
+Q16b,Nhóm ngày / danh tính / IP,NEW_IP,2
+Q16b,Nhóm ngày / danh tính / IP,NO_HISTORY,1
+Q17,API có mã lỗi,Tất cả,213
+Q17,API theo mã lỗi,AccessDenied,194
+Q17,API theo mã lỗi,ResourceNotFoundException,9
+Q17,API theo mã lỗi,Client.UnauthorizedOperation,6
+Q17,API theo mã lỗi,InsightNotEnabledException,2
+Q17,API theo mã lỗi,InvalidAccessException,1
+Q17,API theo mã lỗi,NoSuchWebsiteConfiguration,1
