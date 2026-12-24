@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="Giám sát và cảnh báo" id="week03">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1400" pageHeight="922" dx="1400" dy="922">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=42;fontColor=#122D45;fontStyle=1;" value="Giám sát hoạt động tài khoản AWS" vertex="1">
+          <mxGeometry x="46" y="12" width="1320" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=23;fontColor=#364F63;fontStyle=0;" value="Tuần 3     /     AWS Academy Learner Lab     /     us-east-1" vertex="1">
+          <mxGeometry x="48" y="77" width="1300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;arcSize=10;fillColor=#ECF7F5;strokeColor=none;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="28" y="134" width="1344" height="381" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=27;fontColor=#00695E;fontStyle=1;" value="01    Phân tích bằng Athena đã thực hiện trên Lab" vertex="1">
+          <mxGeometry x="56" y="150" width="1240" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="58" y="216" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="CloudTrail" vertex="1">
+          <mxGeometry x="61" y="227" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="565 lượt gọi API" vertex="1">
+          <mxGeometry x="61" y="267" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="391" y="216" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="S3 • AWSLogs" vertex="1">
+          <mxGeometry x="394" y="227" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="Log ngày 17/12" vertex="1">
+          <mxGeometry x="394" y="267" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="729" y="216" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="Athena" vertex="1">
+          <mxGeometry x="732" y="227" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="cloudtrail_logs" vertex="1">
+          <mxGeometry x="732" y="267" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="1061" y="216" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="Kết quả API" vertex="1">
+          <mxGeometry x="1064" y="227" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="213 lượt có mã lỗi" vertex="1">
+          <mxGeometry x="1064" y="267" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="endArrow=block;endFill=1;strokeColor=#00695E;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="338" y="264" as="sourcePoint" />
+            <mxPoint x="389" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" style="endArrow=block;endFill=1;strokeColor=#00695E;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="671" y="264" as="sourcePoint" />
+            <mxPoint x="727" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" style="endArrow=block;endFill=1;strokeColor=#00695E;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1009" y="264" as="sourcePoint" />
+            <mxPoint x="1059" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="58" y="348" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="Event history" vertex="1">
+          <mxGeometry x="61" y="359" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="4 lần đăng nhập" vertex="1">
+          <mxGeometry x="61" y="399" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="391" y="348" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="S3 • week03-logins" vertex="1">
+          <mxGeometry x="394" y="359" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="JSONL đã thay IP, ARN" vertex="1">
+          <mxGeometry x="394" y="399" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="729" y="348" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="Athena" vertex="1">
+          <mxGeometry x="732" y="359" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="login_history_w03" vertex="1">
+          <mxGeometry x="732" y="399" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#00695E;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="1061" y="348" width="280" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="Kết quả đăng nhập" vertex="1">
+          <mxGeometry x="1064" y="359" width="274" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="3 IP, 0 lần thất bại" vertex="1">
+          <mxGeometry x="1064" y="399" width="274" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="endArrow=block;endFill=1;strokeColor=#00695E;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="338" y="396" as="sourcePoint" />
+            <mxPoint x="389" y="396" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" parent="1" style="endArrow=block;endFill=1;strokeColor=#00695E;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="671" y="396" as="sourcePoint" />
+            <mxPoint x="727" y="396" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" parent="1" style="endArrow=block;endFill=1;strokeColor=#00695E;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1009" y="396" as="sourcePoint" />
+            <mxPoint x="1059" y="396" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=22;fontColor=#00695E;fontStyle=0;" value="AWS Glue Data Catalog lưu cấu trúc hai bảng. Athena ghi kết quả truy vấn vào bucket ct-results." vertex="1">
+          <mxGeometry x="60" y="456" width="1280" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="rounded=1;arcSize=10;fillColor=#FFF5E8;strokeColor=none;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="28" y="540" width="1344" height="361" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=27;fontColor=#944408;fontStyle=1;" value="02    Phương án cảnh báo khi trail đang ghi log" vertex="1">
+          <mxGeometry x="56" y="553" width="1260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#944408;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="58" y="613" width="245" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="CloudTrail" vertex="1">
+          <mxGeometry x="61" y="624" width="239" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="Sự kiện mới" vertex="1">
+          <mxGeometry x="61" y="664" width="239" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#944408;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="360" y="613" width="270" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="EventBridge" vertex="1">
+          <mxGeometry x="363" y="624" width="264" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="Lọc theo sự kiện" vertex="1">
+          <mxGeometry x="363" y="664" width="264" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#944408;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="724" y="613" width="265" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="Lambda" vertex="1">
+          <mxGeometry x="727" y="624" width="259" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="Đếm lỗi, so IP cũ" vertex="1">
+          <mxGeometry x="727" y="664" width="259" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#944408;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="1082" y="613" width="255" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="CloudWatch" vertex="1">
+          <mxGeometry x="1085" y="624" width="249" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="Chỉ số và cảnh báo" vertex="1">
+          <mxGeometry x="1085" y="664" width="249" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#944408;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry x="1082" y="767" width="255" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=24;fontColor=#122D45;fontStyle=1;" value="SNS" vertex="1">
+          <mxGeometry x="1085" y="778" width="249" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=20;fontColor=#364F63;fontStyle=0;" value="Email cho nhóm" vertex="1">
+          <mxGeometry x="1085" y="818" width="249" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="1" style="endArrow=block;endFill=1;strokeColor=#944408;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="303" y="661" as="sourcePoint" />
+            <mxPoint x="358" y="661" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="55" parent="1" style="endArrow=block;endFill=1;strokeColor=#944408;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="630" y="661" as="sourcePoint" />
+            <mxPoint x="722" y="661" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="56" parent="1" style="endArrow=block;endFill=1;strokeColor=#944408;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="989" y="661" as="sourcePoint" />
+            <mxPoint x="1080" y="661" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="57" parent="1" style="endArrow=block;endFill=1;strokeColor=#944408;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1209" y="709" as="sourcePoint" />
+            <mxPoint x="1209" y="765" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="58" parent="1" style="endArrow=block;endFill=1;strokeColor=#944408;strokeWidth=3;rounded=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="495" y="709" as="sourcePoint" />
+            <mxPoint x="1080" y="815" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="495" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="59" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=22;fontColor=#944408;fontStyle=1;" value="Báo ngay khi thay đổi Security Group" vertex="1">
+          <mxGeometry x="532" y="766" width="518" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=22;fontColor=#122D45;fontStyle=1;" value="Thiết kế ngoài phạm vi Lab" vertex="1">
+          <mxGeometry x="60" y="753" width="410" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#364F63;fontStyle=0;" value="Chưa bật cảnh báo thời gian thực" vertex="1">
+          <mxGeometry x="60" y="799" width="421" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#364F63;fontStyle=0;" value="Lambda lưu trạng thái theo danh tính và IP." vertex="1">
+          <mxGeometry x="530" y="827" width="520" height="41" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
