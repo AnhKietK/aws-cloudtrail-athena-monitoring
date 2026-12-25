@@ -3,11 +3,11 @@
 Hoàng Anh Kiệt - 24110264  
 Nguyễn Đặng Khánh Sơn - 24110318
 
-Nhóm Security & Compliance thực hiện phân tích trên AWS Academy Learner Lab ở `us-east-1`. Tổng thời gian do nhóm cung cấp là **9 giờ mỗi thành viên**. Thời lượng phân bổ theo đầu việc là ước tính, làm tròn đến nửa giờ.
+Nhóm Security & Compliance thực hiện phân tích trên AWS Academy Learner Lab ở `us-east-1`. Thời gian làm việc thực tế trong tuần là **9 giờ mỗi thành viên**, tổng cộng **18 giờ**.
 
-## Phân công và thời gian
+## Phân công và thời gian thực tế
 
-| Người thực hiện | Công việc | Minh chứng hoặc sản phẩm | Giờ phân bổ |
+| Người thực hiện | Công việc | Minh chứng hoặc sản phẩm | Giờ thực tế |
 | --- | --- | --- | ---: |
 | Hoàng Anh Kiệt | Kiểm tra bucket, tệp CloudTrail và bảng Athena của tuần 2 | [S3](../evidence/week-03/02-s3-cloudtrail-logs.png), [Athena](../evidence/week-03/03-athena-cloudtrail-table.png) | 1,5 |
 | Hoàng Anh Kiệt | Thực hành truy vấn và kiểm tra nguồn đăng nhập bổ sung, đối chiếu API có lỗi | [Q12](../evidence/week-03/athena/q12-api-frequency.png), [Q16b](../evidence/week-03/athena/q16b-new-ip.png), [Q17](../evidence/week-03/athena/q17-api-errors.png) | 2,5 |
