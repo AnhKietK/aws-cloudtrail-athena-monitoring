@@ -11,11 +11,15 @@
 
 ## 2. Project Objective
 
-The objective is to build an AWS account activity monitoring system using CloudTrail, S3, Athena and AWS Glue to collect and analyze activity logs for security investigations.
+The team used CloudTrail, S3, Athena and AWS Glue to investigate AWS account activity. The [week 4 walkthrough](docs/week-04/week-04-implementation.md) traces the creation and deletion of one EC2 security group from CloudTrail Event history to two log files on S3.
 
 ## 3. Architecture
 
-![Architecture Diagram](architecture/architecture-v1.png)
+![CloudTrail logs and a separate sign-in export on S3 feed Athena through two Glue table definitions. Athena writes results to a second S3 bucket.](architecture/architecture-final.png)
+
+[Editable diagram](architecture/architecture-final.drawio) · [Initial design](architecture/architecture-v1.png) · [Proposed alerting workflow](docs/week-03/alerting-design.md)
+
+The multi-Region trail stores management events in S3. The `cloudtrail_logs` table reads the `us-east-1` log prefix. The `login_history_w03` table reads a separate export of four console sign-ins from Event history, with labels replacing the original ARNs and IP addresses.
 
 ## 4. AWS Services
 
@@ -41,7 +45,7 @@ The objective is to build an AWS account activity monitoring system using CloudT
 ## 7. Resource Tagging
 
 - Project: CloudTrailAthena
-- Owner: 24110264, 24110318
+- Owner: `24110264-24110318`
 
 ## 8. Implementation and results
 
@@ -80,8 +84,26 @@ The trail sample contained no ConsoleLogin events. A separate table built from C
 
 CloudWatch Logs integration for the trail remained disabled. The EventBridge, Lambda, CloudWatch and SNS alert path is a design proposal only.
 
+### Week 4 — System testing and cost review
+
+On 30 December 2026, the team created and deleted `ct-week04-e2e-test` in `us-east-1`. Athena returned the same group ID for both events. The creation record in Q22 also matched the event ID and S3 object path in Q18.
+
+| Query | Check | Result |
+| --- | --- | --- |
+| [Q18](evidence/week-04/testing/q18-e2e.csv) | Trace the creation event | One record matched the [original CloudTrail JSON](evidence/week-04/testing/10-s3-raw-event.png). |
+| [Q19](evidence/week-04/testing/q19-logins.csv) | Recheck the 11–23 December sign-in sample | 4 successful sign-ins, 1 actor and 3 IP labels. |
+| [Q20](evidence/week-04/testing/q20-api-errors.csv) | Recount API errors on 17 December | 213 of 565 calls had errors. Of those errors, 194 were `AccessDenied` (91.08%). |
+| [Q21](evidence/week-04/testing/q21-incident.csv) | Rebuild the 17 December incident timeline | The TCP 8080 rule lasted 204 seconds. That security group existed for 839 seconds. |
+| [Q22](evidence/week-04/testing/q22-sg-lifecycle.csv) | Verify the 30 December security group lifecycle | Two successful events, one group ID and two distinct S3 log files. |
+
+**Cost snapshot.** The 10–30 December Cost Explorer exports showed **USD 0.0036741874** for the entire Learner Lab account. Service-level values for 30 December were still blank at export time. The team plans to record the demo before removing the remaining project resources and checking costs again.
+
+[Implementation](docs/week-04/week-04-implementation.md) · [19 screenshots and 5 Athena exports](evidence/week-04/testing/) · [Cost analysis](docs/week-04/cost-analysis.md) · [Cost evidence](evidence/week-04/cost/)
+
 ## 9. AI Usage
 
 The team used ChatGPT for technical guidance, SQL drafting and execution. The [Athena screenshots](evidence/week-02/athena-glue/) show the results obtained in AWS Academy Learner Lab.
 
-For week 3, ChatGPT and OpenAI Codex assisted with SQL execution, data preparation, verification, the diagram. See the [week 3 implementation notes](docs/week-03/week-03-implementation.md#6-phân-công-và-công-cụ-hỗ-trợ).
+In [week 3](docs/week-03/week-03-implementation.md#6-phân-công-và-công-cụ-hỗ-trợ), ChatGPT and OpenAI Codex assisted with SQL execution, data preparation, verification and diagramming.
+
+In [week 4](docs/week-04/week-04-implementation.md#5-phân-công-và-công-cụ-hỗ-trợ), the team used ChatGPT and OpenAI Codex to draft SQL, calculate cost shares, draw the architecture and prepare documentation.
