@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="Kiến trúc triển khai" id="cloudtrail-athena">
+    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1440" pageHeight="762" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="trail" parent="1" vertex="1" style="shape=rectangle;rounded=0;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;shadow=0;container=1;collapsible=0;" value="">
+          <mxGeometry x="40" y="32" width="600" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="label3" parent="trail" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=28;fontStyle=1;" value="AWS CloudTrail">
+          <mxGeometry x="15" y="22" width="570" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="label4" parent="trail" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="Sự kiện quản lý đọc và ghi">
+          <mxGeometry x="15" y="71" width="570" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="history" parent="1" vertex="1" style="shape=rectangle;rounded=0;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;shadow=0;container=1;collapsible=0;" value="">
+          <mxGeometry x="800" y="32" width="600" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="label6" parent="history" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=28;fontStyle=1;" value="CloudTrail Event history">
+          <mxGeometry x="15" y="22" width="570" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="label7" parent="history" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="Sự kiện đăng nhập ConsoleLogin">
+          <mxGeometry x="15" y="71" width="570" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" parent="1" vertex="1" style="shape=rectangle;rounded=0;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;shadow=0;container=1;collapsible=0;" value="">
+          <mxGeometry x="40" y="252" width="1360" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="label9" parent="logs" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=27;fontStyle=1;" value="Amazon S3 — Dữ liệu nguồn">
+          <mxGeometry x="30" y="14" width="1300" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="label10" parent="logs" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="ct-logs-24110264-24110318">
+          <mxGeometry x="30" y="56" width="1300" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="separator11" parent="logs" vertex="1" style="shape=rectangle;rounded=0;strokeColor=none;fillColor=#000000;" value="">
+          <mxGeometry x="0" y="103" width="1360" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="separator12" parent="logs" vertex="1" style="shape=rectangle;rounded=0;strokeColor=none;fillColor=#000000;" value="">
+          <mxGeometry x="679" y="104" width="2" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="label13" parent="logs" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=1;" value="Nhật ký CloudTrail (.json.gz)">
+          <mxGeometry x="20" y="125" width="640" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="label14" parent="logs" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=22;fontStyle=0;" value="AWSLogs/&lt;account-id&gt;/CloudTrail/us-east-1/">
+          <mxGeometry x="11" y="168" width="658" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="label15" parent="logs" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=1;" value="Lịch sử đăng nhập (.jsonl)">
+          <mxGeometry x="700" y="125" width="640" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="label16" parent="logs" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=22;fontStyle=0;" value="week03-logins/">
+          <mxGeometry x="700" y="168" width="640" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="glue" parent="1" vertex="1" style="shape=rectangle;rounded=0;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;shadow=0;container=1;collapsible=0;" value="">
+          <mxGeometry x="40" y="580" width="386" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="label18" parent="glue" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=1;" value="AWS Glue Data Catalog">
+          <mxGeometry x="10" y="14" width="366" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label19" parent="glue" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="cloudtrail_logs">
+          <mxGeometry x="10" y="61" width="366" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="label20" parent="glue" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="login_history_w03">
+          <mxGeometry x="10" y="100" width="366" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="athena" parent="1" vertex="1" style="shape=rectangle;rounded=0;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;shadow=0;container=1;collapsible=0;" value="">
+          <mxGeometry x="527" y="580" width="386" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="label22" parent="athena" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=1;" value="Amazon Athena">
+          <mxGeometry x="10" y="14" width="366" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label23" parent="athena" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="Truy vấn SQL">
+          <mxGeometry x="10" y="61" width="366" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="label24" parent="athena" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="cloudtrail_db">
+          <mxGeometry x="10" y="100" width="366" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" vertex="1" style="shape=rectangle;rounded=0;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;shadow=0;container=1;collapsible=0;" value="">
+          <mxGeometry x="1014" y="580" width="386" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="label26" parent="out" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=1;" value="Amazon S3 — Kết quả">
+          <mxGeometry x="5" y="14" width="376" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label27" parent="out" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=22;fontStyle=0;" value="ct-results-24110264-24110318">
+          <mxGeometry x="5" y="61" width="376" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="label28" parent="out" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=23;fontStyle=0;" value="results/  (.csv)">
+          <mxGeometry x="5" y="100" width="376" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="trail-logs" parent="1" edge="1" source="trail" target="logs" style="edgeStyle=none;rounded=0;curved=0;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;endSize=9;exitX=0.5;exitY=1;entryX=0.22058823529411764;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="history-logs" parent="1" edge="1" source="history" target="logs" style="edgeStyle=none;rounded=0;curved=0;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;endSize=9;exitX=0.5;exitY=1;entryX=0.7794117647058824;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="logs-athena" parent="1" edge="1" source="logs" target="athena" style="edgeStyle=none;rounded=0;curved=0;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;endSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="glue-athena" parent="1" edge="1" source="glue" target="athena" style="edgeStyle=none;rounded=0;curved=0;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;endSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="athena-out" parent="1" edge="1" source="athena" target="out" style="edgeStyle=none;rounded=0;curved=0;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;endSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label34" parent="1" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=21;fontStyle=0;" value="Ghi tự động">
+          <mxGeometry x="352" y="190" width="186" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="label35" parent="1" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=21;fontStyle=0;" value="Xuất dữ liệu, thay ARN">
+          <mxGeometry x="1110" y="175" width="282" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="label36" parent="1" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=21;fontStyle=0;" value="và IP bằng nhãn">
+          <mxGeometry x="1110" y="204" width="282" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="label37" parent="1" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=21;fontStyle=0;" value="Athena đọc dữ liệu">
+          <mxGeometry x="734" y="512" width="262" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="label38" parent="1" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=19;fontStyle=0;" value="Schema">
+          <mxGeometry x="427" y="616" width="98" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="label39" parent="1" vertex="1" style="text;rounded=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;html=0;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=19;fontStyle=0;" value="Ghi">
+          <mxGeometry x="914" y="616" width="98" height="29" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
