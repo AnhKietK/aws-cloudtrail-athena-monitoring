@@ -1,0 +1,2 @@
+"eventid","eventtime","eventsource","eventname","awsregion","identity_type","group_name","group_id","s3_object"
+"a3fb5571-a256-4abe-a664-c5f4489e731d","2026-12-30T04:21:29Z","ec2.amazonaws.com","CreateSecurityGroup","us-east-1","AssumedRole","ct-week04-e2e-test","sg-0f7e6cbd6b6ebbdde","s3://ct-logs-24110264-24110318/AWSLogs/325403416451/CloudTrail/us-east-1/2026/12/30/325403416451_CloudTrail_us-east-1_20261230T0425Z_eKNH2ApAUKzHQtql.json.gz"
