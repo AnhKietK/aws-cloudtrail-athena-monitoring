@@ -105,7 +105,7 @@ On 30 December 2026, the team created and deleted `ct-week04-e2e-test` in `us-ea
 - [Implementation](docs/week-04/week-04-implementation.md) · [Q18–Q22 SQL](sql/week-04-testing.sql) · [System testing](docs/week-04/system-testing.md)
 - [19 screenshots and 5 Athena exports](evidence/week-04/testing/)
 - [Backup and cleanup](docs/week-04/cleanup.md) · [19 cleanup screenshots](evidence/week-04/cleanup/) · [Cost analysis](docs/week-04/cost-analysis.md) · [Cost evidence](evidence/week-04/cost/)
-- [Week 4 worklog](worklogs/week-04.md) · [Final project report and week 4 results](docs/week-04/Week4Report.docx) · [Submission text in Vietnamese](docs/week-04/noi-dung-nop-bai.txt)
+- [Week 4 worklog](worklogs/week-04.md) · [Contributions and commit history](worklogs/week-04.md#đối-chiếu-đóng-góp-trên-git) · [Final project report and week 4 results](docs/week-04/Week4Report.docx) · [Submission text in Vietnamese](docs/week-04/noi-dung-nop-bai.txt)
 
 ## 9. AI Usage
 
@@ -115,4 +115,4 @@ In [week 2](docs/week-02/week-02-implementation.md#8-phạm-vi-và-hỗ-trợ-ai
 
 In [week 3](docs/week-03/week-03-implementation.md#6-phân-công-và-công-cụ-hỗ-trợ), ChatGPT and OpenAI Codex assisted with SQL execution, data preparation, verification and diagramming.
 
-In [week 4](docs/week-04/week-04-implementation.md#5-phân-công-và-công-cụ-hỗ-trợ), ChatGPT and OpenAI Codex helped draft SQL, check CSV exports, calculate costs, draw the architecture, verify the backup and prepare the worklog and report. 
+In [week 4](docs/week-04/week-04-implementation.md#5-phân-công-và-công-cụ-hỗ-trợ), ChatGPT and OpenAI Codex helped draft and review SQL, cross-check CSV exports, calculate costs, draw the architecture diagram, verify the backup and prepare the worklog and report. After Hoàng Anh Kiệt confirmed each action, OpenAI Codex emptied and then deleted the S3 log bucket. The team is responsible for verifying the results in Learner Lab and explaining the configurations and queries.

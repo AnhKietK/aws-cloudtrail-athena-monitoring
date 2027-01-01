@@ -58,6 +58,8 @@ Ngày 01/01/2027, nhóm [sao lưu 403 tệp và dọn tài nguyên](cleanup.md),
 
 ## 5. Phân công và công cụ hỗ trợ
 
-Kiệt phụ trách thao tác trên Lab, lưu minh chứng, phân tích chi phí, lập sơ đồ và cập nhật tài liệu triển khai. Sơn phụ trách rà soát SQL, kiểm tra kết quả và tổng hợp báo cáo.
+Kiệt thực hành trên Lab, lưu minh chứng, phân tích chi phí, vẽ sơ đồ, quay demo, sao lưu, dọn tài nguyên và hoàn thiện tài liệu. Sơn rà soát SQL Q18–Q22, đối chiếu số liệu, lập báo cáo kiểm thử, soạn bản đầu của báo cáo tuần 4 và nhật ký, cập nhật README và ghi nhận giờ làm việc của hai thành viên. [Nhật ký tuần 4](../../worklogs/week-04.md#đối-chiếu-đóng-góp-trên-git) ghi rõ đóng góp của từng người trước và sau khi gộp commit.
 
-Tuần 4, ChatGPT và OpenAI Codex hỗ trợ soạn SQL, đối chiếu CSV, tính chi phí, vẽ sơ đồ, kiểm tra bản sao và biên soạn nhật ký, báo cáo. [Ảnh và CSV kiểm thử](../../evidence/week-04/testing/) cùng [minh chứng chi phí](../../evidence/week-04/cost/) là căn cứ đối chiếu các số liệu trên.
+Tuần 4, ChatGPT và OpenAI Codex hỗ trợ soạn và rà soát SQL, đối chiếu CSV, tính chi phí, vẽ sơ đồ, kiểm tra bản sao và biên soạn nhật ký, báo cáo. Sau khi Hoàng Anh Kiệt xác nhận từng thao tác, OpenAI Codex đã làm rỗng rồi xóa bucket nhật ký trên S3. Nhóm chịu trách nhiệm kiểm tra kết quả trên Learner Lab và giải thích các cấu hình, truy vấn.
+
+[Ảnh và CSV kiểm thử](../../evidence/week-04/testing/) cùng [minh chứng chi phí](../../evidence/week-04/cost/) là căn cứ đối chiếu các số liệu trên.

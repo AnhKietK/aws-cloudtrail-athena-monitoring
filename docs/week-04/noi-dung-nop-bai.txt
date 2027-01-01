@@ -30,15 +30,15 @@ Cost Explorer kỳ 10/12/2026–01/01/2027 ghi nhận phí sử dụng toàn tà
 
 4. Phân công và thời gian làm việc tuần 4
 
-Kiệt phụ trách thực hành trên Lab, lưu minh chứng, phân tích chi phí, vẽ sơ đồ, quay demo, sao lưu và dọn tài nguyên. Sơn rà soát SQL, đối chiếu số liệu và tổng hợp báo cáo kiểm thử.
+Kiệt thực hành trên Lab, lưu minh chứng, phân tích chi phí, vẽ sơ đồ, quay demo, sao lưu, dọn tài nguyên và hoàn thiện tài liệu. Sơn rà soát SQL Q18–Q22, đối chiếu số liệu, lập báo cáo kiểm thử, soạn bản đầu của báo cáo tuần 4 và nhật ký, cập nhật README và ghi nhận giờ làm việc của hai thành viên. Nhật ký tuần 4 dẫn đến các commit trước và sau khi nhóm gộp phần báo cáo và nhật ký vào bbf3e9b.
 
 Nhóm xác nhận trong tuần 4, Hoàng Anh Kiệt làm 9 giờ và Nguyễn Đặng Khánh Sơn làm 9 giờ, tổng cộng 18 giờ thực tế. Thời lượng từng đầu việc trong nhật ký là ước tính khi tổng hợp.
 
 5. Khai báo sử dụng AI
 
-Tuần 1, nhóm dùng ChatGPT để sắp xếp minh chứng và rà soát tài liệu, dùng Claude để phác thảo tài liệu và gợi ý lệnh CLI. Tuần 2 và 3, ChatGPT và OpenAI Codex hỗ trợ soạn và chạy SQL, đối chiếu dữ liệu, vẽ sơ đồ và biên soạn báo cáo.
+Tuần 1, nhóm dùng ChatGPT để sắp xếp minh chứng và rà soát tài liệu, dùng Claude để phác thảo tài liệu và gợi ý lệnh CLI. Tuần 2, ChatGPT hỗ trợ viết và chạy SQL. ChatGPT và OpenAI Codex hỗ trợ đối chiếu dữ liệu và soạn tài liệu. Tuần 3, cả hai công cụ hỗ trợ chạy SQL, chuẩn bị và kiểm tra dữ liệu, vẽ sơ đồ và soạn báo cáo.
 
-Tuần 4, ChatGPT và OpenAI Codex hỗ trợ soạn SQL, đối chiếu CSV, tính chi phí, vẽ sơ đồ, kiểm tra bản sao và biên soạn nhật ký, báo cáo. Kiệt xác nhận từng thao tác trước khi OpenAI Codex làm rỗng và xóa bucket nhật ký trên S3.
+Tuần 4, ChatGPT và OpenAI Codex hỗ trợ soạn và rà soát SQL, đối chiếu CSV, tính chi phí, vẽ sơ đồ, kiểm tra bản sao và biên soạn nhật ký, báo cáo. Sau khi Hoàng Anh Kiệt xác nhận từng thao tác, OpenAI Codex đã làm rỗng rồi xóa bucket nhật ký trên S3. Nhóm chịu trách nhiệm kiểm tra kết quả trên Learner Lab và giải thích các cấu hình, truy vấn.
 
 6. Báo cáo và minh chứng
 

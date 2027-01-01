@@ -28,6 +28,8 @@ Nhóm đã [tải bản ZIP về máy](../../evidence/week-04/cleanup/06-local-b
 | Xóa cơ sở dữ liệu | Lệnh `DROP DATABASE cloudtrail_db RESTRICT` hoàn tất. Danh sách chỉ còn `default`. | [Kết quả Athena](../../evidence/week-04/cleanup/15-athena-database-deleted.png) |
 | Làm rỗng rồi xóa bucket kết quả | S3 xóa 79 đối tượng và xác nhận xóa bucket cuối cùng. | [Làm rỗng](../../evidence/week-04/cleanup/16-s3-results-empty-confirmation.png) · [Số lượng](../../evidence/week-04/cleanup/17-s3-results-emptied.png) · [Xác nhận xóa](../../evidence/week-04/cleanup/18-s3-results-delete-confirmation.png) · [Kết quả](../../evidence/week-04/cleanup/19-s3-results-deleted.png) |
 
+**Vai trò của AI.** ChatGPT và OpenAI Codex hỗ trợ kiểm tra bản sao. Sau khi Hoàng Anh Kiệt xác nhận từng thao tác, OpenAI Codex đã làm rỗng rồi xóa bucket nhật ký trên S3. Các ảnh 09–12 ghi lại quá trình này.
+
 ## 3. Đối chiếu sau khi kết thúc Lab
 
 Người đọc có thể dùng [bảng kiểm thử Q18–Q22](system-testing.md), [ảnh và CSV](../../evidence/week-04/testing/) cùng [báo cáo sự cố mô phỏng](../week-03/simulated-incident-report.md) để đối chiếu kết quả. Các truy vấn cần dữ liệu S3 và bảng tương ứng nếu muốn chạy lại. Nhóm giữ bản ZIP chứa nhật ký gốc ngoài kho mã nguồn.
