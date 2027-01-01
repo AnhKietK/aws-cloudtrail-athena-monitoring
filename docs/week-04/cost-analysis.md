@@ -1,10 +1,12 @@
-# Chi phí AWS sau kiểm thử tuần 4
+# Chi phí AWS tuần 4 trước và sau khi dọn tài nguyên
 
 **Hoàng Anh Kiệt – 24110264 · Nguyễn Đặng Khánh Sơn – 24110318**
 
-Tại thời điểm lấy số liệu ngày 30/12/2026, AWS Cost Explorer ghi nhận **0,0036741874 USD** cho toàn tài khoản Learner Lab trong kỳ 10–30/12. Số tiền này tương đương **0,00735%** ngân sách 50 USD. S3 và Athena chiếm **83,34%** tổng chi phí. Đây là hai dịch vụ nhóm ưu tiên khi xem xét cách tiết kiệm.
+Ngày 01/01/2027, Cost Explorer ghi nhận **0,0059666988 USD tiền sử dụng** cho toàn tài khoản Learner Lab. Sau khi tính khoản tín dụng, chi phí ròng xấp xỉ **0,00 USD**. Số liệu ngày 01/01 còn thiếu chi tiết nên đây là kết quả tại thời điểm xuất báo cáo.
 
-## 1. Đối chiếu ngân sách và chi phí
+Ở lần kiểm tra ngày 30/12/2026, chi phí tạm tính cho kỳ 10–30/12 là **0,0036741874 USD**, tương đương **0,00735%** ngân sách 50 USD. S3 và Athena chiếm **83,34%** chi phí trong lần xuất này.
+
+## 1. Ngân sách và chi phí ngày 30/12/2026
 
 Các mốc dưới đây theo giờ Việt Nam (UTC+7). Cost Explorer tổng hợp theo ngày UTC, với tùy chọn `Daily`, `Unblended costs` và không áp dụng bộ lọc. Phạm vi bao gồm mọi dịch vụ và khu vực của tài khoản. Dữ liệu hiện có chưa tách riêng chi phí của dự án theo tài nguyên.
 
@@ -18,7 +20,7 @@ Các mốc dưới đây theo giờ Việt Nam (UTC+7). Cost Explorer tổng h�
 
 Cost Explorer hiển thị hai chữ số thập phân nên 0,0036741874 USD được làm tròn thành 0,00 USD. Theo hướng dẫn trong ảnh Learner Lab, ngân sách thường cập nhật sau mỗi 8–12 giờ. Hai lần xem ngân sách cùng hiện 0 USD chưa đủ để xác định chi phí tăng thêm trong ngày.
 
-## 2. Kiểm tra hai bản xuất CSV
+## 2. Đối chiếu hai bản xuất theo ngày, kỳ 10–30/12/2026
 
 Tổng từng ngày trong [CSV theo dịch vụ](../../evidence/week-04/cost/cost-by-service.csv) khớp với [CSV theo loại phí](../../evidence/week-04/cost/cost-by-charge-type.csv) ở cả 21 ngày. Tổng của 21 dòng ngày bằng dòng tổng hợp ở đầu mỗi tệp. Toàn bộ số tiền thuộc loại `Usage`. Bản xuất không có dòng `Credit` hay `Refund`.
 
@@ -35,7 +37,7 @@ Trong bản xuất này, phí Athena xuất hiện vào ngày 18/12 và 23/12. N
 
 ## 3. Biện pháp tối ưu
 
-**S3.** Nhóm đã [tách bucket lưu nhật ký và bucket lưu kết quả](../../evidence/week-04/testing/01-s3-buckets.png). Sau khi lưu đủ minh chứng và hoàn thành video, nhóm có thể dọn các kết quả truy vấn tạm. Nếu tiếp tục vận hành, nhóm đề xuất đặt thời hạn lưu riêng cho kết quả Athena và giữ nhật ký gốc theo yêu cầu kiểm toán. Cần kiểm tra dung lượng và số yêu cầu S3 trước khi quy phần phí S3 cho từng nguyên nhân. [Quản lý kết quả Athena trên S3](https://docs.aws.amazon.com/athena/latest/ug/querying.html)
+**S3.** Nhóm đã [tách bucket lưu nhật ký và bucket lưu kết quả](../../evidence/week-04/testing/01-s3-buckets.png). Sau khi sao lưu, nhóm đã [xóa cả hai bucket](cleanup.md). Nếu tiếp tục vận hành, nhóm đề xuất đặt thời hạn lưu riêng cho kết quả Athena và giữ nhật ký gốc theo yêu cầu kiểm toán. Cần kiểm tra dung lượng và số yêu cầu S3 trước khi quy phần phí S3 cho từng nguyên nhân. [Quản lý kết quả Athena trên S3](https://docs.aws.amazon.com/athena/latest/ug/querying.html)
 
 **Athena.** Năm lần chạy dưới đây quét tổng cộng 530,53 KB theo số liệu hiển thị. Với phương thức tính phí theo dữ liệu quét, Athena áp dụng mức tối thiểu 10 MB cho mỗi truy vấn SQL tính phí. Ở quy mô này, nhóm nên dùng lại kết quả đã lưu khi chỉ cần trích số liệu cho báo cáo. Khi cần kiểm chứng sự kiện mới, nhóm vẫn chạy truy vấn trên dữ liệu mới nhất. [Cách tính phí Athena](https://aws.amazon.com/athena/pricing/)
 
@@ -45,8 +47,18 @@ Trong bản xuất này, phí Athena xuất hiện vào ngày 18/12 và 23/12. N
 
 Khi lượng nhật ký tăng, nhóm có thể thử phân vùng bảng theo ngày và lọc trực tiếp trên khóa phân vùng. Để đo hiệu quả, chạy cùng một truy vấn cho cùng khoảng thời gian trên hai cấu hình, đối chiếu kết quả và so sánh chỉ số `Data scanned`. Nhóm chưa đo mức tiết kiệm của phương án này. [Phân vùng dữ liệu trong Athena](https://docs.aws.amazon.com/athena/latest/ug/partitions.html)
 
-## 4. Cập nhật sau khi dọn tài nguyên
+## 4. Đối chiếu sau khi dọn tài nguyên
 
-Số liệu trên là mốc sau kiểm thử. Sau khi hoàn thành video và dọn tài nguyên, nhóm sẽ kiểm tra lại ngân sách và xuất lại hai báo cáo từ 10/12 đến hết ngày dọn tài nguyên khi dữ liệu đã cập nhật. Giữ riêng hai bản xuất ban đầu để so sánh. Nếu dữ liệu còn thiếu tại thời điểm nộp, báo cáo sẽ ghi rõ thời điểm lấy số liệu và phạm vi còn chờ cập nhật.
+Ngày 01/01/2027, từ 09:18 đến 09:20 giờ Việt Nam, nhóm kiểm tra lại kỳ **10/12/2026–01/01/2027**. [Cost Explorer](../../evidence/week-04/cost/07-cost-overview-after-cleanup.png) ghi nhận 10 dịch vụ với tùy chọn `Monthly`, `Unblended costs` và không áp dụng bộ lọc. Nhóm giữ riêng hai bản xuất theo ngày ở mục 2.
 
-**Công cụ hỗ trợ.** ChatGPT và OpenAI Codex hỗ trợ đọc ảnh, tra cứu tài liệu AWS và soạn nội dung phân tích.
+| Khoản mục | Số tiền (USD) |
+| --- | ---: |
+| Phí sử dụng (Usage) | 0,0059666988 |
+| Tín dụng (Credit) | −0,0059667026 |
+| **Chi phí ròng** | **−0,0000000038** |
+
+Tổng trong [CSV theo dịch vụ](../../evidence/week-04/cost/cost-by-service-after-cleanup.csv) và [CSV theo loại phí](../../evidence/week-04/cost/cost-by-charge-type-after-cleanup.csv) cùng bằng `-3.8e-9` USD. [Bảng dịch vụ](../../evidence/week-04/cost/08-cost-services-after-cleanup.png) hiển thị tổng là `-US$0.00` do làm tròn. [Bảng loại phí](../../evidence/week-04/cost/09-cost-charge-type-after-cleanup.png) cho thấy tín dụng đã bù gần như toàn bộ phí sử dụng. [Learner Lab](../../evidence/week-04/cost/10-learner-lab-budget-after-cleanup.png) hiển thị đã dùng 0 USD trong ngân sách 50 USD.
+
+Hai dòng thời gian trong mỗi CSV là hai phần của kỳ báo cáo theo tháng. Dòng tháng 1 có tổng bằng 0 nhưng các ô chi tiết còn trống. Hai lần xuất có khoảng thời gian chồng lấn và mức tổng hợp khác nhau. Vì vậy, nhóm không cộng hai báo cáo hoặc coi chênh lệch giữa chúng là chi phí riêng của việc dọn tài nguyên.
+
+**Công cụ hỗ trợ.** ChatGPT và OpenAI Codex hỗ trợ đọc ảnh, kiểm tra tổng từng kỳ trong bốn tệp CSV và biên soạn tài liệu.

@@ -120,4 +120,4 @@ WHERE eventsource = 'ec2.amazonaws.com'
 
 ## 8. Phạm vi và hỗ trợ AI
 
-Nhóm dùng AWS Console để triển khai và chụp minh chứng. ChatGPT/Codex hỗ trợ soạn tài liệu, đối chiếu bản ghi JSON với ảnh và kiểm tra đường dẫn. Các trạng thái trong tài liệu phản ánh phiên lab ngày 17/12/2026.
+Nhóm dùng AWS Console để triển khai và chụp minh chứng. ChatGPT hỗ trợ viết và chạy truy vấn Athena. ChatGPT và OpenAI Codex hỗ trợ soạn tài liệu, đối chiếu bản ghi JSON với ảnh và kiểm tra đường dẫn. Các trạng thái trong tài liệu phản ánh các phiên Lab ngày 17 và 18/12/2026.

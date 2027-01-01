@@ -1,0 +1,61 @@
+BÁO CÁO TỔNG KẾT ĐỒ ÁN VÀ KẾT QUẢ TUẦN 4
+Monitoring Account Activity with CloudTrail and Athena
+Cloud Computing, HK1 2026–2027 | Security & Compliance
+Hoàng Anh Kiệt (24110264) và Nguyễn Đặng Khánh Sơn (24110318)
+GVHD Huỳnh Xuân Phụng
+
+1. Kết quả sau bốn tuần
+
+Tuần 1, nhóm thiết kế kiến trúc, kiểm tra LabRole, tạo hai bucket S3 và cơ sở dữ liệu cloudtrail_db trên AWS Academy Learner Lab tại us-east-1.
+
+Tuần 2, nhóm cấu hình CloudTrail ghi sự kiện quản lý đọc và ghi xuống S3, bật Log file validation và kiểm tra tệp digest. Nhóm giữ CloudWatch Logs ở trạng thái tắt, tạo bảng cloudtrail_logs trong AWS Glue Data Catalog và chạy 10 truy vấn Athena về đăng nhập, xóa tài nguyên và thay đổi Security Group. Phạm vi thực hành chưa bao gồm data events và việc xác minh chữ ký từng digest.
+
+Tuần 3, nhóm điều tra sự cố mô phỏng ngày 17/12/2026. Phiên voclabs cho phép truy cập TCP 8080 từ 10.0.0.1/32 rồi thu hồi quy tắc sau 204 giây. Security Group tồn tại 839 giây. Nhật ký xác nhận thay đổi cấu hình, chưa đủ để kết luận có xâm nhập. Phương án cảnh báo mới ở mức thiết kế.
+
+Tuần 4, nhóm hoàn thành kiểm thử tổng thể, quay video, đánh giá chi phí, sao lưu và dọn tài nguyên.
+
+2. Kiểm thử tổng thể ngày 30/12/2026
+
+Cả năm truy vấn Q18–Q22 đều khớp với minh chứng đối chiếu.
+
+Q18 và Q22 xác nhận sự kiện tạo ct-week04-e2e-test có cùng Event ID trên CloudTrail, tệp JSON gốc trên S3 và Athena. Hai thao tác tạo và xóa có cùng Group ID, cách nhau 5 giờ 02 phút 57 giây, bao gồm thời gian nghỉ giữa hai phiên Lab.
+
+Q19 ghi nhận 4 lượt đăng nhập thành công từ 3 nhãn IP trong mẫu xuất riêng từ Event history ngày 11–23/12. Q20 xác nhận 565 lượt gọi API ngày 17/12, trong đó có 213 lỗi và 194 lỗi AccessDenied (91,08% số lỗi). Đây là thống kê toàn mẫu trong ngày. Q21 đối chiếu đúng bốn sự kiện và hai khoảng thời gian của sự cố mô phỏng.
+
+3. Chi phí và dọn tài nguyên
+
+Ngày 01/01/2027, sau khi kiểm tra bản sao 403 tệp, nhóm xóa trail, hai bảng Glue, cơ sở dữ liệu cloudtrail_db và cả hai bucket S3. Hai Security Group thử nghiệm đã được xóa trong các buổi thực hành tương ứng.
+
+Cost Explorer kỳ 10/12/2026–01/01/2027 ghi nhận phí sử dụng toàn tài khoản Lab là 0,0059666988 USD. Sau tín dụng 0,0059667026 USD, chi phí ròng xấp xỉ 0 USD. Chi tiết ngày 01/01 còn trống khi xuất báo cáo. Video dùng số liệu tạm tính trước khi dọn tài nguyên. Nhóm dùng lại CSV để hạn chế chạy lại truy vấn và đề xuất phân vùng nhật ký theo ngày khi dữ liệu tăng.
+
+4. Phân công và thời gian làm việc tuần 4
+
+Kiệt phụ trách thực hành trên Lab, lưu minh chứng, phân tích chi phí, vẽ sơ đồ, quay demo, sao lưu và dọn tài nguyên. Sơn rà soát SQL, đối chiếu số liệu và tổng hợp báo cáo kiểm thử.
+
+Nhóm xác nhận trong tuần 4, Hoàng Anh Kiệt làm 9 giờ và Nguyễn Đặng Khánh Sơn làm 9 giờ, tổng cộng 18 giờ thực tế. Thời lượng từng đầu việc trong nhật ký là ước tính khi tổng hợp.
+
+5. Khai báo sử dụng AI
+
+Tuần 1, nhóm dùng ChatGPT để sắp xếp minh chứng và rà soát tài liệu, dùng Claude để phác thảo tài liệu và gợi ý lệnh CLI. Tuần 2 và 3, ChatGPT và OpenAI Codex hỗ trợ soạn và chạy SQL, đối chiếu dữ liệu, vẽ sơ đồ và biên soạn báo cáo.
+
+Tuần 4, ChatGPT và OpenAI Codex hỗ trợ soạn SQL, đối chiếu CSV, tính chi phí, vẽ sơ đồ, kiểm tra bản sao và biên soạn nhật ký, báo cáo. Kiệt xác nhận từng thao tác trước khi OpenAI Codex làm rỗng và xóa bucket nhật ký trên S3.
+
+6. Báo cáo và minh chứng
+
+Video demo (9 phút 38 giây)
+https://drive.google.com/file/d/1SjEGNf7MaZKL3toRZYfWwdITgwwBkDeM/view?usp=sharing
+
+Báo cáo tổng kết và kết quả tuần 4
+https://github.com/AnhKietK/aws-cloudtrail-athena-monitoring/blob/main/docs/week-04/Week4Report.docx
+
+Mã nguồn, sơ đồ và kết quả bốn tuần
+https://github.com/AnhKietK/aws-cloudtrail-athena-monitoring
+
+Báo cáo sự cố mô phỏng
+https://github.com/AnhKietK/aws-cloudtrail-athena-monitoring/blob/main/docs/week-03/simulated-incident-report.md
+
+48 ảnh và 9 tệp CSV tuần 4
+https://github.com/AnhKietK/aws-cloudtrail-athena-monitoring/tree/main/evidence/week-04
+
+Nhật ký tuần 4
+https://github.com/AnhKietK/aws-cloudtrail-athena-monitoring/blob/main/worklogs/week-04.md

@@ -52,10 +52,12 @@ Quy tắc TCP 8080 thuộc nhóm thử nghiệm ngày 17/12. Với nhóm ngày 3
 
 Hai bản xuất Cost Explorer cho kỳ 10–30/12 khớp theo từng ngày, với tổng tạm tính **0,0036741874 USD** cho toàn tài khoản Lab. Chi tiết theo dịch vụ ngày 30/12 còn trống tại thời điểm xuất. [Phân tích chi phí](cost-analysis.md) trình bày các khoản đã ghi nhận và cách giảm số lần chạy lại truy vấn khi lập báo cáo.
 
-Nhóm đã xóa Security Group thử nghiệm. Hoàng Anh Kiệt đã quay và thuyết minh [video demo](https://drive.google.com/file/d/1SjEGNf7MaZKL3toRZYfWwdITgwwBkDeM/view?usp=sharing) thay mặt nhóm. [Các mốc trong video](demo-script.md) liên kết từng nội dung với minh chứng tương ứng. Nhóm sẽ bổ sung minh chứng dọn các tài nguyên còn lại và đối chiếu chi phí khi dữ liệu cập nhật.
+Nhóm đã xóa Security Group thử nghiệm. Hoàng Anh Kiệt đã quay và thuyết minh [video demo](https://drive.google.com/file/d/1SjEGNf7MaZKL3toRZYfWwdITgwwBkDeM/view?usp=sharing) thay mặt nhóm. [Các mốc trong video](demo-script.md) liên kết từng nội dung với minh chứng tương ứng.
+
+Ngày 01/01/2027, nhóm [sao lưu 403 tệp và dọn tài nguyên](cleanup.md), sau đó kiểm tra lại chi phí trước khi kết thúc phiên Lab. [Báo cáo theo tháng](cost-analysis.md#4-đối-chiếu-sau-khi-dọn-tài-nguyên) ghi nhận 0,0059666988 USD phí sử dụng cho toàn tài khoản. Sau khi tính tín dụng, chi phí ròng xấp xỉ 0,00 USD. Chi tiết ngày 01/01 còn trống.
 
 ## 5. Phân công và công cụ hỗ trợ
 
 Kiệt phụ trách thao tác trên Lab, lưu minh chứng, phân tích chi phí, lập sơ đồ và cập nhật tài liệu triển khai. Sơn phụ trách rà soát SQL, kiểm tra kết quả và tổng hợp báo cáo.
 
-Nhóm sử dụng ChatGPT và OpenAI Codex để hỗ trợ soạn SQL, tính chi phí, vẽ sơ đồ và biên soạn tài liệu. [Ảnh và CSV kiểm thử](../../evidence/week-04/testing/) cùng [minh chứng chi phí](../../evidence/week-04/cost/) là căn cứ đối chiếu các số liệu trên.
+Tuần 4, ChatGPT và OpenAI Codex hỗ trợ soạn SQL, đối chiếu CSV, tính chi phí, vẽ sơ đồ, kiểm tra bản sao và biên soạn nhật ký, báo cáo. [Ảnh và CSV kiểm thử](../../evidence/week-04/testing/) cùng [minh chứng chi phí](../../evidence/week-04/cost/) là căn cứ đối chiếu các số liệu trên.
