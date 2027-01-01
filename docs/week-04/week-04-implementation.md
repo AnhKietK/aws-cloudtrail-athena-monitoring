@@ -52,7 +52,7 @@ Quy tắc TCP 8080 thuộc nhóm thử nghiệm ngày 17/12. Với nhóm ngày 3
 
 Hai bản xuất Cost Explorer cho kỳ 10–30/12 khớp theo từng ngày, với tổng tạm tính **0,0036741874 USD** cho toàn tài khoản Lab. Chi tiết theo dịch vụ ngày 30/12 còn trống tại thời điểm xuất. [Phân tích chi phí](cost-analysis.md) trình bày các khoản đã ghi nhận và cách giảm số lần chạy lại truy vấn khi lập báo cáo.
 
-Tại mốc kiểm thử, nhóm đã xóa Security Group thử nghiệm. Nhóm dự kiến giữ dữ liệu cho video trình diễn tối đa 10 phút, sau đó lưu minh chứng dọn tài nguyên và đối chiếu lại chi phí khi dữ liệu cập nhật.
+Nhóm đã xóa Security Group thử nghiệm. Hoàng Anh Kiệt đã quay và thuyết minh [video demo](https://drive.google.com/file/d/1SjEGNf7MaZKL3toRZYfWwdITgwwBkDeM/view?usp=sharing) thay mặt nhóm. [Các mốc trong video](demo-script.md) liên kết từng nội dung với minh chứng tương ứng. Nhóm sẽ bổ sung minh chứng dọn các tài nguyên còn lại và đối chiếu chi phí khi dữ liệu cập nhật.
 
 ## 5. Phân công và công cụ hỗ trợ
 

@@ -9,6 +9,8 @@
 - Hoàng Anh Kiệt - 24110264
 - Nguyễn Đặng Khánh Sơn - 24110318
 
+[Watch the demo in Vietnamese](https://drive.google.com/file/d/1SjEGNf7MaZKL3toRZYfWwdITgwwBkDeM/view?usp=sharing) · [Video chapters and evidence](docs/week-04/demo-script.md)
+
 ## 2. Project Objective
 
 The team used CloudTrail, S3, Athena and AWS Glue to investigate AWS account activity. The [week 4 walkthrough](docs/week-04/week-04-implementation.md) traces the creation and deletion of one EC2 security group from CloudTrail Event history to two log files on S3.
@@ -96,9 +98,10 @@ On 30 December 2026, the team created and deleted `ct-week04-e2e-test` in `us-ea
 | [Q21](evidence/week-04/testing/q21-incident.csv) | Rebuild the 17 December incident timeline | The TCP 8080 rule lasted 204 seconds. That security group existed for 839 seconds. |
 | [Q22](evidence/week-04/testing/q22-sg-lifecycle.csv) | Verify the 30 December security group lifecycle | Two successful events, one group ID and two distinct S3 log files. |
 
-**Cost snapshot.** The 10–30 December Cost Explorer exports showed **USD 0.0036741874** for the entire Learner Lab account. Service-level values for 30 December were still blank at export time. The team plans to record the demo before removing the remaining project resources and checking costs again.
+**Cost snapshot.** The 10–30 December Cost Explorer exports showed **USD 0.0036741874** for the entire Learner Lab account. Service-level values for 30 December were still blank at export time. The team recorded the demo. The cost figures above predate the final cleanup and cost review.
 
-[Implementation](docs/week-04/week-04-implementation.md) · [19 screenshots and 5 Athena exports](evidence/week-04/testing/) · [Cost analysis](docs/week-04/cost-analysis.md) · [Cost evidence](evidence/week-04/cost/)
+- [Implementation](docs/week-04/week-04-implementation.md) · [Q18–Q22 SQL](sql/week-04-testing.sql) · [System testing](docs/week-04/system-testing.md)
+- [19 screenshots and 5 Athena exports](evidence/week-04/testing/) · [Cost analysis](docs/week-04/cost-analysis.md) · [Cost evidence](evidence/week-04/cost/)
 
 ## 9. AI Usage
 
